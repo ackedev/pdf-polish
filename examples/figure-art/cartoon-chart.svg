@@ -1,0 +1,9 @@
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--art-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" font-family="inherit">
+<path d="M50 190H570" stroke-width="5"/>
+<rect x="100" y="60.0" width="100" height="130.0" rx="16" fill="var(--art-2)" fill-opacity=".45" stroke="var(--art-2)"/>
+<rect x="260" y="190" width="100" height="28.6" rx="14" fill="var(--art-1)" fill-opacity=".12"/>
+<rect x="420" y="190" width="100" height="44.2" rx="14" fill="var(--art-1)" fill-opacity=".12"/>
+<g stroke="var(--art-2)" stroke-width="4"><path d="M70 84l-16 -8M78 58l-12 -14M222 80l16 -8M214 56l12 -14"/></g>
+<g font-size="24" font-weight="700" fill="var(--art-1)" stroke="none" text-anchor="middle"><text x="150" y="46.0" fill="var(--art-2)">+100%</text><text x="310" y="249">−22%</text><text x="470" y="264">−34%</text></g>
+<g font-size="16" font-weight="700" fill="var(--art-1)" stroke="none" text-anchor="middle"><text x="150" y="312">Empresa forestal</text><text x="310" y="312">Otra empresa</text><text x="470" y="312">Otra empresa</text></g>
+</svg>
