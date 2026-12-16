@@ -7,6 +7,7 @@ A Claude Code skill that **redesigns the presentation of a PDF or document** wit
 - 5 themes × 7 palettes, with automatic rotation so each PDF looks different from the last.
 - Customizable body font, title font and colors.
 - **Custom illustrated cover** based on the document's topic (optional).
+- **Supporting figures** (SVG charts, diagrams, illustrations): the skill proposes where they would help, you choose which ones and a style (optional).
 - **Automatic whitespace and layout check** before delivering.
 - Nothing to install: it renders with Chrome (or Brave/Chromium) on macOS.
 
@@ -54,6 +55,31 @@ It will ask up to 3 questions (purpose, tone, whether you want a cover) and gene
 ## Custom cover
 If you ask for a cover, the skill **does not use a generic image**: it summarizes what your document is about and designs an illustration that merges the topic with its field into a single figure, subtle and with a double reading. For example, for a report on the environmental impact of technology: a plant whose stem and branches are circuit traces, with organic leaves and a flower made of pads (see `examples/cover-art/plant-circuit.svg`). The method is described in [`cover-art.md`](cover-art.md).
 
+## Supporting figures (optional)
+Besides the cover, the skill can **propose figures** that support the text and draw them as SVG. It never adds them on its own: you ask for them (or accept the offer it makes at the end), it proposes, you choose.
+
+**1. It proposes first, with context.** After a first render it reads the text, finds spots where a figure helps (numbers compared → chart; a process → flow diagram; a concrete example → illustration; a structure → diagram) and lists them so you can find each one:
+
+```
+1. Page 6 · section 3.2 "Cost", paragraph 2
+   Text: «…annual savings above 1 M€ (less idle stock…»
+   → Bar chart: investment vs annual savings (only the figures in the text).
+2. Page 9 · section 5.4, paragraph 1
+   Text: «the salesperson registers the quote in the CRM; once accepted…»
+   → Flow diagram: quote → order → warehouse → purchasing → invoice.
+```
+The page comes from the rendered PDF (`scripts/locate.swift`). Inserting figures can shift the pagination, so the page is approximate in the proposal and confirmed at delivery.
+
+**2. You decide.** Keep all, some, none, or change an idea ("change 2 to …"). **Limit: 1 figure per 2-3 pages**; if there are more good spots, the rest stay as reserve ideas.
+
+**3. One style for the whole document.** You choose once: **Cartoon** (thick rounded lines, flat color), **Detailed** (thin lines, gradients, shadows, depth) or **Formal** (geometric line art, diagrams and charts). All figures share it: no cartoon forest next to a formal chart. If you want a different style for a single figure, the skill suggests changing them all instead.
+
+**4. Honest about the medium.** SVG is not a photograph: *Detailed* is a richer illustration, not photorealism. Complex scenes come out simpler than a stock photo; charts and diagrams are where it shines. If the text compares numbers, a chart is usually better than a scene.
+
+**5. Support, never add.** Charts use **only numbers that are already in the text**, labelled exactly. Figures do not introduce new facts. Every figure gets an **automatic numbered caption** ("Figure 1. …", in the document's language) saying what it shows and, for charts, where the data comes from.
+
+Light use is fine: ask for just one or two figures, or pick a single proposal from the list. Method and rules: [`figure-art.md`](figure-art.md). Example: `examples/figure-art/bars-formal.svg`.
+
 ## Whitespace check
 Before delivering, the skill runs `scripts/check_layout.swift`, which measures, per page, the word count, how far the content reaches and the largest internal gap. If it detects half-empty pages, stray page breaks, large gaps or an unusually low density, it diagnoses the cause, fixes the HTML and renders again.
 
@@ -69,6 +95,7 @@ bash $S/scripts/pick.sh                      # suggests "theme palette"
 bash $S/scripts/render.sh --theme editorial --palette forest \
      --in body.html --out output.pdf         # body.html = only the contents of <body>
 swift $S/scripts/check_layout.swift output.pdf --cover
+swift $S/scripts/locate.swift output.pdf "a phrase from the text"   # page and height of a phrase
 ```
 `render.sh` options: `--theme`, `--palette`, `--accent`, `--accent2`, `--font-body`, `--font-title`, `--in`, `--out`.
 
@@ -76,10 +103,11 @@ swift $S/scripts/check_layout.swift output.pdf --cover
 ```
 SKILL.md              instructions for Claude
 cover-art.md          how to design the cover illustration
+figure-art.md         how to propose and draw supporting figures
 base.css              print rules and shared components
 themes/               editorial · swiss · corporate · bold · mono
 palettes/palettes.css 7 palettes
-scripts/              render.sh · pick.sh · check_layout.swift · pdf2png.swift · pdf2text.swift · hasfont.swift
+scripts/              render.sh · pick.sh · check_layout.swift · locate.swift · pdf2png.swift · pdf2text.swift · hasfont.swift
 examples/             sample content and cover illustration
 ```
 
@@ -88,6 +116,7 @@ examples/             sample content and cover illustration
 - Starting from a PDF recovers the text, not the images or the exact table structure; a scanned PDF will not work.
 - Claude writes the design in HTML each time: with very long or unusual content, check the result.
 - Fonts limited to system fonts (no Google Fonts) so it works offline.
+- Figures are SVG drawn by Claude: good for charts, diagrams and simple illustrations, not for photographs or very complex scenes.
 
 ## Adding themes or palettes
 - Theme: copy a `.css` from `themes/`, change the `[data-theme="…"]` selector and the variables; keep the `.cover-art` rules.
