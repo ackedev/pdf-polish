@@ -55,6 +55,7 @@ If the user changes an idea, update that proposal and confirm only if the change
 - Wide aspect, e.g. `viewBox="0 0 600 330"` (the CSS limits height to ~78 mm and width to 78% of the text).
 - **Colors only through variables**: `var(--art-1)` (main) and `var(--art-2)` (accent). In figures they follow the theme (`--art-1` = ink, `--art-2` = accent). Never fixed hex values. Gradients and fills also through the variables (`stop-color="var(--art-2)"`, `fill-opacity`).
 - **Text inside the figure** only for charts and diagrams (values, axis, step names), `font-family="inherit"`, `fill="var(--art-1)"`, never below ~12 units at the displayed size. Illustrations carry **no text**.
+- **Colors follow the palette, so match them to the topic.** `--art-2` is the theme's accent: a burning forest drawn with a green palette turns green flames. When the idea needs specific colors (fire, water, money), render with a fitting accent (`--accent "#c2410c" --accent2 "#7c2d12"` for warm fire tones) or pick a palette that suits it, and tell the user. Cartoon and Detailed are the styles most affected; Formal works with any color.
 - Shape count: Formal / Cartoon 10-30, Detailed up to ~45. Few elements, clear axis, air around.
 - Charts: scale proportionally to the real numbers, include the zero line, label each value **exactly as written in the text**. No decorative 3D, no invented ticks.
 - Check at the end that every number in the figure appears in the text.
@@ -87,6 +88,7 @@ After the paragraph the figure supports (never inside a list or a table):
 
 ## 6. Verify
 1. Re-render and run `check_layout.swift`. Figures can leave a page half-empty (a block moved whole): shrink the figure, move it before/after the neighbouring paragraph, or drop it. Max 3 iterations.
-2. Look at every page with a figure (`pdf2png.swift`): legible labels, nothing cut, not overlapping text, same style as the others.
-3. Re-run `locate.swift` on the quotes to report the **final** page of each figure at delivery.
-4. If the pagination shifted so much that the index (if any) or cross references changed, update them.
+2. A figure that does not fit under its paragraph moves whole to the next page, so it can end up a page after the text it supports. That is acceptable if the caption and the surrounding text still make sense; otherwise move the figure before the paragraph or shrink it.
+3. Look at every page with a figure (`pdf2png.swift`): legible labels, nothing cut, not overlapping text, same style as the others.
+4. Re-run `locate.swift` on the quotes to report the **final** page of each figure at delivery.
+5. If the pagination shifted so much that the index (if any) or cross references changed, update them.
