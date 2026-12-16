@@ -83,10 +83,13 @@ The same two figures (a burning forest and a chart with +100% / −22% / −34%)
 
 ![Supporting figures in the 3 styles: Cartoon, Detailed, Formal](docs/figure-art.png)
 
-Things the test showed, now in the method:
-- **Colors follow the palette.** A fire drawn with a green accent gets green flames, so for *Detailed* the skill rendered with a warm accent. Pick colors that fit the topic.
-- A figure that does not fit under its paragraph moves whole to the next page; check that the caption and text still make sense.
-- All six SVGs are in `examples/figure-art/`.
+Colors: things with their own color (trees, fire, water, soil) use natural variables (`--nat-*`), so the forest stays green and the fire orange in any palette (here ocean, amber and plum); strokes, emphasis and chart data follow the palette.
+
+Mandatory checks before delivery (`scripts/check_figures.sh`):
+- elements cut off or outside the image, overlapping or too-small text, duplicate ids, broken references, fixed colors, empty captions;
+- each figure on the same page as the text it illustrates. If not, the skill moves paragraph and figure down together (or shrinks the figure) and tells you the cost. In this test it caught the formal chart separated from its text; after the fix page 3 ends at 74%.
+
+Example SVGs: `examples/figure-art/`.
 
 Light use is fine: ask for just one or two figures, or pick a single proposal from the list. Method and rules: [`figure-art.md`](figure-art.md). Example: `examples/figure-art/bars-formal.svg`.
 

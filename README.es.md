@@ -83,10 +83,13 @@ Las mismas dos figuras (un bosque ardiendo y un gráfico con +100% / −22% / �
 
 ![Figuras de apoyo en los 3 estilos: Cartoon, Detallado, Formal](docs/figure-art.png)
 
-Lo que enseñó la prueba, ya incorporado al método:
-- **Los colores siguen a la paleta.** Un fuego dibujado con acento verde tiene llamas verdes, así que en *Detallado* se renderizó con un acento cálido. Elige colores que encajen con el tema.
-- Una figura que no cabe bajo su párrafo pasa entera a la página siguiente; comprueba que el pie y el texto siguen teniendo sentido.
-- Los seis SVG están en `examples/figure-art/`.
+Colores: lo que tiene color propio (árboles, fuego, agua, tierra) usa variables naturales (`--nat-*`), así el bosque sigue verde y el fuego naranja con cualquier paleta (aquí ocean, amber y plum); trazos, énfasis y datos de gráficos siguen la paleta.
+
+Comprobaciones obligatorias antes de entregar (`scripts/check_figures.sh`):
+- elementos cortados o fuera de la imagen, textos que se pisan o muy pequeños, ids duplicados, referencias rotas, colores fijos, pies vacíos;
+- cada figura en la misma página que el texto que ilustra. Si no, la skill baja párrafo y figura juntos (o reduce la figura) y te cuenta el coste. En esta prueba detectó el gráfico Formal separado de su texto; tras el arreglo la página 3 termina al 74%.
+
+SVG de ejemplo: `examples/figure-art/`.
 
 También sirve para un uso ligero: pide solo una o dos figuras, o elige una única propuesta de la lista. Método y reglas: [`figure-art.md`](figure-art.md). Ejemplo: `examples/figure-art/bars-formal.svg`.
 
