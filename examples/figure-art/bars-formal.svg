@@ -24,6 +24,6 @@
   </g>
   <!-- Names -->
   <g font-size="13" fill="var(--art-1)" stroke="none" text-anchor="middle">
-    <text x="155" y="196">Empresa A</text><text x="300" y="258">Empresa B</text><text x="445" y="272">Empresa C</text>
+    <text x="155" y="298">Empresa A</text><text x="300" y="298">Empresa B</text><text x="445" y="298">Empresa C</text>
   </g>
 </svg>
