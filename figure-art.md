@@ -53,9 +53,11 @@ If the user changes an idea, update that proposal and confirm only if the change
 
 ## 3. Draw (inline SVG)
 - Wide aspect, e.g. `viewBox="0 0 600 330"` (the CSS limits height to ~78 mm and width to 78% of the text).
-- **Colors only through variables**: `var(--art-1)` (main) and `var(--art-2)` (accent). In figures they follow the theme (`--art-1` = ink, `--art-2` = accent). Never fixed hex values. Gradients and fills also through the variables (`stop-color="var(--art-2)"`, `fill-opacity`).
+- **Colors only through variables, never hex.** Two families:
+  - **Palette** (follow the theme): `var(--art-1)` main stroke/ink, `var(--art-2)` accent for emphasis and data. Charts, highlights and diagram boxes use these, so a blue palette gives a blue chart.
+  - **Natural** (the same in every palette): `--nat-leaf`, `--nat-leaf-dark`, `--nat-fire`, `--nat-fire-hot`, `--nat-water`, `--nat-sky`, `--nat-earth`, `--nat-sun`, `--nat-smoke`, `--nat-stone`. Use them for anything that has a color of its own: trees and grass are green, fire is orange, water is blue, trunks and soil are brown. A forest must stay green and a fire orange whatever the palette is.
+  - Rule of thumb: *if a person would name the color of the thing* ("green tree", "red apple"), use a natural color; if the color is just emphasis or data, use `--art-2`. Gradients and fills also go through variables (`stop-color="var(--nat-fire)"`, `fill-opacity`).
 - **Text inside the figure** only for charts and diagrams (values, axis, step names), `font-family="inherit"`, `fill="var(--art-1)"`, never below ~12 units at the displayed size. Illustrations carry **no text**.
-- **Colors follow the palette, so match them to the topic.** `--art-2` is the theme's accent: a burning forest drawn with a green palette turns green flames. When the idea needs specific colors (fire, water, money), render with a fitting accent (`--accent "#c2410c" --accent2 "#7c2d12"` for warm fire tones) or pick a palette that suits it, and tell the user. Cartoon and Detailed are the styles most affected; Formal works with any color.
 - Shape count: Formal / Cartoon 10-30, Detailed up to ~45. Few elements, clear axis, air around.
 - Charts: scale proportionally to the real numbers, include the zero line, label each value **exactly as written in the text**. No decorative 3D, no invented ticks.
 - Check at the end that every number in the figure appears in the text.
