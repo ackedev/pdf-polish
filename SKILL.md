@@ -139,8 +139,16 @@ Only if the user asked for images/figures/charts, or accepts the offer you make 
    and show each proposal with context so the user can find it: `Page, section, paragraph number`, a short quote from the text, and the idea (type + what it shows). Example:
    `1. Page 6 · section 3.2 "Cost", paragraph 2. «…annual savings above 1 M€…» → Bar chart: investment vs savings (only figures from the text).`
 3. **Limit: 1 figure per 2-3 pages** of the rendered document. Ask in one message which proposals to keep (all, some, none, or "change idea N to …") and the **style for the whole document**: Cartoon, Detailed (illustration with gradients and depth, not a photo) or Formal. One style for every figure; never mix.
-4. **Charts use only numbers already in the text.** Every figure gets a numbered caption saying what it shows (`<figure class="art"><svg>…</svg><figcaption data-label="Figure">…</figcaption></figure>`, label in the document's language).
-5. Insert, re-render, run `check_layout.swift` again and look at every page with a figure (step 7 applies). Report the final page of each figure (pagination can shift).
+4. **Charts use only numbers already in the text.** Every figure gets a numbered caption saying what it shows and a `data-anchor` (verbatim last words of the paragraph it illustrates):
+   `<figure class="art" data-anchor="…"><svg>…</svg><figcaption data-label="Figure">…</figcaption></figure>` (label in the document's language, a unique id prefix per figure).
+5. **Colors:** things with a color of their own (trees, fire, water, soil) use the natural variables `--nat-*`, so a forest stays green in any palette; strokes, emphasis and chart data use `--art-1/--art-2`, which follow the palette. Never hex. Details in `figure-art.md` §3.
+6. **Verify, mandatory.** Insert, re-render and run
+   ```bash
+   bash $S/scripts/check_figures.sh --in body.html --theme <theme> --pdf output.pdf
+   swift $S/scripts/check_layout.swift output.pdf --cover
+   ```
+   The harness catches elements cut off or outside the image, overlapping/small text, duplicate ids, fixed colors and figures separated from their text. Do not deliver on `REVIEW`. If a figure is `SEPARATED` from its text, **decide**: by default move paragraph and figure down together (`<div class="avoid-break">`), shrink the figure (`class="art sm"`) if that leaves a big gap. Look at every page with a figure (step 7b).
+7. **Tell the user** the final page of each figure and every placement decision with its cost ("page 3 now ends at 62%"), and offer the alternative. See `figure-art.md` §7.
 
 ### 9. Deliver
 2-3 lines: PDF path, theme/palette/fonts chosen and why, what illustration was made for the cover and what it represents, and, if there are figures, how many, which style and where. Offer to change theme, color or font (just repeat `render.sh`). For documents of 3+ pages with no figures, offer once, in one line, to propose supporting figures.
