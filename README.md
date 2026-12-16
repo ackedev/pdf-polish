@@ -91,6 +91,16 @@ Mandatory checks before delivery (`scripts/check_figures.sh`):
 
 Example SVGs: `examples/figure-art/`.
 
+### Limits of figure creation
+Be realistic about what to expect:
+- **Drawn, not photographed.** Everything is SVG made by Claude. *Detailed* adds gradients and depth but is still an illustration; there is no photorealism, people, faces or real objects.
+- **Simple scenes work, complex ones do not.** A forest, a chart or a flow diagram come out well; crowded scenes, precise maps, technical drawings or logos of real brands do not.
+- **Charts only reuse numbers already in the text.** The skill will not invent or estimate data; if the text has no numbers, it proposes an illustration or diagram instead.
+- **Few figures on purpose:** at most 1 per 2-3 pages, one style per document.
+- **Layout side effects.** A figure that does not fit under its text moves to the next page. The skill moves paragraph and figure down together or shrinks it, which can leave a gap; it tells you which and offers the alternative.
+- **Automatic checks have limits.** `check_figures.sh` catches cut-off or overlapping elements, small text, broken ids/colors and misplaced figures, but it cannot judge whether a drawing looks good: the skill still looks at every page with a figure, and you have the final say.
+- **Style is subjective.** If a drawing does not convince you, ask to change that idea or the style for the whole document.
+
 Light use is fine: ask for just one or two figures, or pick a single proposal from the list. Method and rules: [`figure-art.md`](figure-art.md). Example: `examples/figure-art/bars-formal.svg`.
 
 ## Whitespace check
@@ -144,6 +154,17 @@ The same content with the 5 themes (left to right: `editorial`, `swiss`, `corpor
 If you ask for a cover, the skill designs an illustration tailored to the document. Here, a report on the environmental impact of technology: a plant whose stem and branches are circuit traces. The drawing recolors itself to match the theme and palette.
 
 ![Covers with a custom illustration](docs/cover-art.png)
+
+### With supporting figures
+Same text, three styles, two figures each (a burning forest and a chart). Top row: scenes; bottom row: charts. Trees stay green and fire orange whatever the palette; the chart follows it.
+
+![Supporting figures: Cartoon, Detailed and Formal](docs/figure-art.png)
+
+| Style | Look | Best for |
+|---|---|---|
+| **Cartoon** | thick rounded lines, flat color, friendly | light topics, presentations, explanations |
+| **Detailed** | gradients, glow, depth | reports and essays that want some atmosphere |
+| **Formal** | thin geometric line art | technical, academic or business documents |
 
 ## License
 MIT © 2026 Aleix Garcia Pena. See [`LICENSE`](LICENSE).

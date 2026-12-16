@@ -91,6 +91,16 @@ Comprobaciones obligatorias antes de entregar (`scripts/check_figures.sh`):
 
 SVG de ejemplo: `examples/figure-art/`.
 
+### Límites de la creación de imágenes
+Conviene saber qué esperar:
+- **Dibujadas, no fotografiadas.** Todo es SVG hecho por Claude. *Detallado* añade degradados y profundidad, pero sigue siendo una ilustración: no hay fotorrealismo, personas, caras ni objetos reales.
+- **Las escenas simples funcionan, las complejas no.** Un bosque, un gráfico o un diagrama de flujo salen bien; escenas muy cargadas, mapas precisos, planos técnicos o logos de marcas reales, no.
+- **Los gráficos solo reutilizan números que ya están en el texto.** No inventa ni estima datos; si el texto no tiene cifras, propone una ilustración o un diagrama.
+- **Pocas figuras a propósito:** como máximo 1 cada 2-3 páginas y un único estilo por documento.
+- **Efectos en la maquetación.** Una figura que no cabe bajo su texto pasa a la página siguiente. La skill baja párrafo y figura juntos o la reduce, y puede quedar un hueco; te dice cuál y te ofrece la alternativa.
+- **Las comprobaciones automáticas tienen límites.** `check_figures.sh` detecta elementos cortados o solapados, texto pequeño, ids/colores rotos y figuras mal colocadas, pero no puede juzgar si el dibujo queda bonito: la skill revisa a ojo cada página con figura y la última palabra es tuya.
+- **El estilo es subjetivo.** Si un dibujo no te convence, pide cambiar esa idea o el estilo de todo el documento.
+
 También sirve para un uso ligero: pide solo una o dos figuras, o elige una única propuesta de la lista. Método y reglas: [`figure-art.md`](figure-art.md). Ejemplo: `examples/figure-art/bars-formal.svg`.
 
 ## Revisión de huecos en blanco
@@ -144,6 +154,17 @@ Mismo contenido con los 5 temas (de izquierda a derecha: `editorial`, `swiss`, `
 Si pides portada, la skill diseña una ilustración a medida del documento. Aquí, un informe sobre el impacto ecológico de la tecnología: una planta cuyo tallo y ramas son pistas de circuito. El dibujo se recolorea solo según el tema y la paleta.
 
 ![Portadas con ilustración a medida](docs/cover-art.png)
+
+### Con figuras de apoyo
+El mismo texto, tres estilos y dos figuras en cada uno (un bosque ardiendo y un gráfico). Fila de arriba: escenas; fila de abajo: gráficos. Los árboles siguen verdes y el fuego naranja con cualquier paleta; el gráfico sí sigue la paleta.
+
+![Figuras de apoyo: Cartoon, Detallado y Formal](docs/figure-art.png)
+
+| Estilo | Aspecto | Mejor para |
+|---|---|---|
+| **Cartoon** | líneas gruesas y redondeadas, color plano, cercano | temas ligeros, presentaciones, explicaciones |
+| **Detallado** | degradados, brillos, profundidad | informes y ensayos con algo de ambiente |
+| **Formal** | línea fina geométrica | documentos técnicos, académicos o de empresa |
 
 ## Licencia
 MIT © 2026 Aleix Garcia Pena. Consulta [`LICENSE`](LICENSE).
