@@ -78,6 +78,16 @@ The page comes from the rendered PDF (`scripts/locate.swift`). Inserting figures
 
 **5. Support, never add.** Charts use **only numbers that are already in the text**, labelled exactly. Figures do not introduce new facts. Every figure gets an **automatic numbered caption** ("Figure 1. …", in the document's language) saying what it shows and, for charts, where the data comes from.
 
+### What it looks like
+The same two figures (a burning forest and a chart with +100% / −22% / −34%) in each style, in a 5-page test document. The skill proposed these two spots, the limit allowed 2, and a third idea (a flow diagram) stayed in reserve.
+
+![Supporting figures in the 3 styles: Cartoon, Detailed, Formal](docs/figure-art.png)
+
+Things the test showed, now in the method:
+- **Colors follow the palette.** A fire drawn with a green accent gets green flames, so for *Detailed* the skill rendered with a warm accent. Pick colors that fit the topic.
+- A figure that does not fit under its paragraph moves whole to the next page; check that the caption and text still make sense.
+- All six SVGs are in `examples/figure-art/`.
+
 Light use is fine: ask for just one or two figures, or pick a single proposal from the list. Method and rules: [`figure-art.md`](figure-art.md). Example: `examples/figure-art/bars-formal.svg`.
 
 ## Whitespace check

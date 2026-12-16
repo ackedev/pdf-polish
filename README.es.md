@@ -78,6 +78,16 @@ La página sale del PDF renderizado (`scripts/locate.swift`). Al insertar figura
 
 **5. Apoyar, nunca añadir.** Los gráficos usan **solo números que ya están en el texto**, rotulados tal cual. Las figuras no introducen datos nuevos. Cada figura lleva un **pie numerado automático** ("Figura 1. …", en el idioma del documento) que dice qué muestra y, en los gráficos, de dónde salen los datos.
 
+### Cómo se ve
+Las mismas dos figuras (un bosque ardiendo y un gráfico con +100% / −22% / −34%) en cada estilo, en un documento de prueba de 5 páginas. La skill propuso esos dos sitios, el límite permitía 2 y una tercera idea (un diagrama de flujo) quedó de reserva.
+
+![Figuras de apoyo en los 3 estilos: Cartoon, Detallado, Formal](docs/figure-art.png)
+
+Lo que enseñó la prueba, ya incorporado al método:
+- **Los colores siguen a la paleta.** Un fuego dibujado con acento verde tiene llamas verdes, así que en *Detallado* se renderizó con un acento cálido. Elige colores que encajen con el tema.
+- Una figura que no cabe bajo su párrafo pasa entera a la página siguiente; comprueba que el pie y el texto siguen teniendo sentido.
+- Los seis SVG están en `examples/figure-art/`.
+
 También sirve para un uso ligero: pide solo una o dos figuras, o elige una única propuesta de la lista. Método y reglas: [`figure-art.md`](figure-art.md). Ejemplo: `examples/figure-art/bars-formal.svg`.
 
 ## Revisión de huecos en blanco
