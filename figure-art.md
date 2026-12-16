@@ -79,18 +79,29 @@ If the user changes an idea, update that proposal and confirm only if the change
 After the paragraph the figure supports (never inside a list or a table):
 
 ```html
-<figure class="art">
+<figure class="art" data-anchor="last words of the paragraph it illustrates">
   <svg viewBox="0 0 600 330" …>…</svg>
   <figcaption data-label="Figure">What it shows, in one sentence. Source: data from section 3.2 of this document.</figcaption>
 </figure>
 ```
+- `data-anchor` is a **verbatim** phrase (≈5 words) from the end of the paragraph the figure illustrates (the one just above it). `check_figures.sh --pdf` uses it to verify figure and text end up on the same page. Give each figure its **own id prefix** for gradients/filters/`<use>` (`fire-grad`, `bars-grad`…): ids are global in the document.
 - `data-label` is the word for "Figure" **in the document's language** ("Figura", "Figure", "Abbildung"…). The CSS numbers them automatically (Figure 1., Figure 2.…).
 - **Caption is mandatory** and must say what the figure shows. For charts, add where the data comes from (the document itself, or the source the document already cites). For illustrations, state what it represents ("Illustration of …"). The caption never adds facts.
 - If the document already cites a source URL for the data, keep it in the caption; do not invent sources.
 
-## 6. Verify
-1. Re-render and run `check_layout.swift`. Figures can leave a page half-empty (a block moved whole): shrink the figure, move it before/after the neighbouring paragraph, or drop it. Max 3 iterations.
-2. A figure that does not fit under its paragraph moves whole to the next page, so it can end up a page after the text it supports. That is acceptable if the caption and the surrounding text still make sense; otherwise move the figure before the paragraph or shrink it.
-3. Look at every page with a figure (`pdf2png.swift`): legible labels, nothing cut, not overlapping text, same style as the others.
-4. Re-run `locate.swift` on the quotes to report the **final** page of each figure at delivery.
-5. If the pagination shifted so much that the index (if any) or cross references changed, update them.
+## 6. Verify (mandatory before delivering)
+1. **Safety harness.** Run it after the figures are in the body and the PDF is rendered:
+   ```bash
+   bash $S/scripts/check_figures.sh --in body.html --theme <theme> --pdf output.pdf
+   ```
+   It ends in `RESULT: OK` or `RESULT: REVIEW`. It catches elements cut off or outside the image (stroke included), overlapping or too-small text (<7 pt printed), duplicate ids, broken `url(#…)`/`<use>` references, fixed colors instead of variables, empty captions, and figures separated from their text. **Do not deliver with `REVIEW`**: fix the SVG (move/resize the offender, make the font larger, rename the id, replace the hex with a variable) and run it again. Max 3 iterations; if something persists, say so.
+2. **Placement: keep each figure with its text.** If the harness says `SEPARATED` (figure on one page, the text it illustrates on the previous one), **decide**, do not leave it:
+   1. **Default: move them down together.** Wrap the paragraph and its figure in `<div class="avoid-break">…</div>`. Both go to the next page. Re-render and run `check_layout.swift`.
+   2. If that leaves a big gap at the bottom of the previous page (largest gap ≥ ~30% of the page), shrink the figure (`class="art sm"`) so it fits under its paragraph; if it still does not fit, accept the gap or drop the figure.
+   3. Leave it separated only when the caption and the text still make sense on their own (rare); say so.
+   Always **tell the user** what you decided and its cost (see §7).
+3. **Visual check.** Look at every page with a figure (`pdf2png.swift`): legible labels, nothing cut, not overlapping text, same style and consistent natural colors in all figures.
+4. Re-run `check_layout.swift` after any change (figures can leave a page half-empty).
+
+## 7. What to tell the user at delivery
+For each figure: final page, style, and what it shows. Plus every decision taken: figures moved down together with their paragraph, the gap that left (e.g. "page 3 now ends at 62%"), figures shrunk or dropped, and the alternative ("if you prefer no gap, I can leave figure 2 on the next page apart from its text"). Page numbers are the final ones from the last render (`locate.swift`).
